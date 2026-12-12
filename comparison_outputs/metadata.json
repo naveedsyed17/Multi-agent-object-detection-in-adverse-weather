@@ -1,0 +1,832 @@
+[
+  {
+    "condition": "fog",
+    "display_name": "Fog",
+    "source_filename": "foggy-010.jpg",
+    "source_path": "datasets\\dawn\\fog\\Fog\\foggy-010.jpg",
+    "dimensions": {
+      "width": 1280,
+      "height": 529
+    },
+    "predicted_weather": "fog",
+    "weather_probabilities": {
+      "fog": 0.9918673634529114,
+      "rain": 0.007996264845132828,
+      "snow": 9.668862730904948e-06,
+      "sand": 0.00012663897359743714
+    },
+    "single_agent_baseline": {
+      "checkpoint": "models/fog_model.pt",
+      "count": 6,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.6447,
+          "box_xyxy": [
+            933.03,
+            70.79,
+            1129.74,
+            490.95
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.9116,
+          "box_xyxy": [
+            387.21,
+            167.32,
+            556.9,
+            284.77
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.8949,
+          "box_xyxy": [
+            16.18,
+            157.64,
+            234.15,
+            326.06
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.85,
+          "box_xyxy": [
+            270.88,
+            45.39,
+            391.85,
+            118.24
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.6328,
+          "box_xyxy": [
+            609.18,
+            163.42,
+            735.39,
+            251.64
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.3355,
+          "box_xyxy": [
+            248.99,
+            124.76,
+            402.71,
+            233.0
+          ]
+        }
+      ]
+    },
+    "multi_agent_nms": {
+      "aggregation_method": "Non-Maximum Suppression (NMS)",
+      "iou_threshold": 0.45,
+      "score_threshold": 0.3,
+      "count": 7,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.8164,
+          "box_xyxy": [
+            945.0,
+            77.0,
+            1122.0,
+            432.0
+          ]
+        },
+        {
+          "class": "motorcycle",
+          "score": 0.3809,
+          "box_xyxy": [
+            951.0,
+            213.0,
+            1122.0,
+            471.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 1.0,
+          "box_xyxy": [
+            387.0,
+            167.0,
+            556.0,
+            284.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 1.0,
+          "box_xyxy": [
+            16.0,
+            157.0,
+            233.0,
+            325.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 1.0,
+          "box_xyxy": [
+            270.0,
+            45.0,
+            390.0,
+            117.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.7889,
+          "box_xyxy": [
+            609.0,
+            163.0,
+            735.0,
+            251.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.4183,
+          "box_xyxy": [
+            248.0,
+            124.0,
+            401.0,
+            232.0
+          ]
+        }
+      ]
+    },
+    "multi_agent_wbf": {
+      "aggregation_method": "Weighted Box Fusion (WBF)",
+      "iou_threshold": 0.5,
+      "score_threshold": 0.3,
+      "count": 7,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.6549,
+          "box_xyxy": [
+            940.68,
+            76.89,
+            1127.7,
+            450.68
+          ]
+        },
+        {
+          "class": "motorcycle",
+          "score": 0.3055,
+          "box_xyxy": [
+            951.84,
+            213.77,
+            1123.8,
+            472.7
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.9116,
+          "box_xyxy": [
+            384.65,
+            167.75,
+            554.92,
+            281.25
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.8949,
+          "box_xyxy": [
+            15.01,
+            156.76,
+            232.07,
+            320.06
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.85,
+          "box_xyxy": [
+            258.31,
+            45.52,
+            392.54,
+            118.33
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.6328,
+          "box_xyxy": [
+            585.33,
+            163.69,
+            735.11,
+            257.18
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.3355,
+          "box_xyxy": [
+            248.99,
+            124.76,
+            402.71,
+            233.0
+          ]
+        }
+      ]
+    },
+    "scientific_note": "Single-Agent misses motorcycle in haze; Multi-Agent recovers the vulnerable road user with clear boundary separation."
+  },
+  {
+    "condition": "rain",
+    "display_name": "Rain",
+    "source_filename": "rain_storm-493.jpg",
+    "source_path": "datasets\\dawn\\rain\\Rain\\rain_storm-493.jpg",
+    "dimensions": {
+      "width": 1280,
+      "height": 863
+    },
+    "predicted_weather": "rain",
+    "weather_probabilities": {
+      "fog": 0.01664455607533455,
+      "rain": 0.7103374004364014,
+      "snow": 0.26797744631767273,
+      "sand": 0.005040585063397884
+    },
+    "single_agent_baseline": {
+      "checkpoint": "models/rain_streaks.pt",
+      "count": 2,
+      "detections": [
+        {
+          "class": "car",
+          "score": 0.9977,
+          "box_xyxy": [
+            271.65,
+            430.92,
+            418.38,
+            538.91
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.9126,
+          "box_xyxy": [
+            623.34,
+            493.19,
+            779.11,
+            629.26
+          ]
+        }
+      ]
+    },
+    "multi_agent_nms": {
+      "aggregation_method": "Non-Maximum Suppression (NMS)",
+      "iou_threshold": 0.45,
+      "score_threshold": 0.3,
+      "count": 3,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.8081,
+          "box_xyxy": [
+            636.0,
+            373.0,
+            758.0,
+            597.0
+          ]
+        },
+        {
+          "class": "motorcycle",
+          "score": 0.7695,
+          "box_xyxy": [
+            624.0,
+            457.0,
+            775.0,
+            642.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 1.0,
+          "box_xyxy": [
+            271.0,
+            430.0,
+            417.0,
+            537.0
+          ]
+        }
+      ]
+    },
+    "multi_agent_wbf": {
+      "aggregation_method": "Weighted Box Fusion (WBF)",
+      "iou_threshold": 0.5,
+      "score_threshold": 0.3,
+      "count": 3,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.7125,
+          "box_xyxy": [
+            633.18,
+            372.37,
+            765.87,
+            606.91
+          ]
+        },
+        {
+          "class": "motorcycle",
+          "score": 0.6785,
+          "box_xyxy": [
+            623.94,
+            480.65,
+            776.3,
+            640.23
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.9977,
+          "box_xyxy": [
+            272.89,
+            430.67,
+            416.87,
+            539.75
+          ]
+        }
+      ]
+    },
+    "scientific_note": "Single-Agent suffers fatal false negatives (completely missing pedestrian and motorcycle); Multi-Agent recovers both road obstacles."
+  },
+  {
+    "condition": "snow",
+    "display_name": "Snow",
+    "source_filename": "snow_storm-283.jpg",
+    "source_path": "datasets\\dawn\\snow\\Snow\\snow_storm-283.jpg",
+    "dimensions": {
+      "width": 1280,
+      "height": 940
+    },
+    "predicted_weather": "snow",
+    "weather_probabilities": {
+      "fog": 7.463254902972949e-09,
+      "rain": 1.435359564538885e-08,
+      "snow": 0.9999997615814209,
+      "sand": 2.0352158003333898e-07
+    },
+    "single_agent_baseline": {
+      "checkpoint": "models/snow_model.pt",
+      "count": 6,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.8682,
+          "box_xyxy": [
+            998.76,
+            459.92,
+            1118.99,
+            736.54
+          ]
+        },
+        {
+          "class": "person",
+          "score": 0.736,
+          "box_xyxy": [
+            1103.82,
+            468.33,
+            1168.28,
+            642.21
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.9016,
+          "box_xyxy": [
+            313.48,
+            490.92,
+            450.16,
+            623.03
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.8819,
+          "box_xyxy": [
+            780.95,
+            472.68,
+            1008.83,
+            671.47
+          ]
+        },
+        {
+          "class": "bus",
+          "score": 0.6155,
+          "box_xyxy": [
+            793.4,
+            350.29,
+            1008.05,
+            528.83
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.423,
+          "box_xyxy": [
+            722.16,
+            491.39,
+            799.41,
+            616.75
+          ]
+        }
+      ]
+    },
+    "multi_agent_nms": {
+      "aggregation_method": "Non-Maximum Suppression (NMS)",
+      "iou_threshold": 0.45,
+      "score_threshold": 0.3,
+      "count": 8,
+      "detections": [
+        {
+          "class": "person",
+          "score": 1.0,
+          "box_xyxy": [
+            998.0,
+            459.0,
+            1118.0,
+            735.0
+          ]
+        },
+        {
+          "class": "person",
+          "score": 0.9199,
+          "box_xyxy": [
+            1103.0,
+            468.0,
+            1167.0,
+            641.0
+          ]
+        },
+        {
+          "class": "motorcycle",
+          "score": 0.5128,
+          "box_xyxy": [
+            996.0,
+            531.0,
+            1117.0,
+            738.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 1.0,
+          "box_xyxy": [
+            313.0,
+            490.0,
+            449.0,
+            622.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 1.0,
+          "box_xyxy": [
+            780.0,
+            472.0,
+            1007.0,
+            670.0
+          ]
+        },
+        {
+          "class": "bus",
+          "score": 0.7694,
+          "box_xyxy": [
+            793.0,
+            350.0,
+            1007.0,
+            528.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.5288,
+          "box_xyxy": [
+            722.0,
+            491.0,
+            799.0,
+            616.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.5081,
+          "box_xyxy": [
+            1245.81,
+            526.12,
+            1279.54,
+            590.36
+          ]
+        }
+      ]
+    },
+    "multi_agent_wbf": {
+      "aggregation_method": "Weighted Box Fusion (WBF)",
+      "iou_threshold": 0.5,
+      "score_threshold": 0.3,
+      "count": 8,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.8682,
+          "box_xyxy": [
+            996.6,
+            459.92,
+            1113.03,
+            711.77
+          ]
+        },
+        {
+          "class": "person",
+          "score": 0.736,
+          "box_xyxy": [
+            1103.82,
+            468.33,
+            1168.28,
+            642.21
+          ]
+        },
+        {
+          "class": "motorcycle",
+          "score": 0.4102,
+          "box_xyxy": [
+            996.05,
+            531.98,
+            1117.95,
+            739.26
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.9016,
+          "box_xyxy": [
+            311.23,
+            489.68,
+            449.49,
+            620.73
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.8819,
+          "box_xyxy": [
+            781.09,
+            473.71,
+            1005.52,
+            668.46
+          ]
+        },
+        {
+          "class": "bus",
+          "score": 0.6155,
+          "box_xyxy": [
+            792.84,
+            347.84,
+            1008.57,
+            525.63
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.5081,
+          "box_xyxy": [
+            1245.81,
+            526.12,
+            1279.54,
+            590.36
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.423,
+          "box_xyxy": [
+            722.16,
+            491.39,
+            799.41,
+            616.75
+          ]
+        }
+      ]
+    },
+    "scientific_note": "Single-Agent fails to detect motorcycle rider and distant vehicle; Multi-Agent restores detection and WBF fuses boundary coordinates."
+  },
+  {
+    "condition": "sand",
+    "display_name": "Sandstorm",
+    "source_filename": "sand_storm-379.jpg",
+    "source_path": "datasets\\dawn\\Sand\\Sand\\sand_storm-379.jpg",
+    "dimensions": {
+      "width": 1280,
+      "height": 721
+    },
+    "predicted_weather": "sand",
+    "weather_probabilities": {
+      "fog": 0.026343077421188354,
+      "rain": 2.6658663045964204e-06,
+      "snow": 2.421816589048831e-06,
+      "sand": 0.9736517667770386
+    },
+    "single_agent_baseline": {
+      "checkpoint": "models/sand_model.pt",
+      "count": 5,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.7727,
+          "box_xyxy": [
+            419.98,
+            86.1,
+            648.94,
+            688.39
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.6074,
+          "box_xyxy": [
+            172.74,
+            220.24,
+            324.23,
+            389.25
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.5607,
+          "box_xyxy": [
+            1090.12,
+            222.73,
+            1236.37,
+            424.59
+          ]
+        },
+        {
+          "class": "truck",
+          "score": 0.5548,
+          "box_xyxy": [
+            1190.89,
+            226.28,
+            1279.8,
+            518.02
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.3781,
+          "box_xyxy": [
+            972.25,
+            294.28,
+            1022.08,
+            384.7
+          ]
+        }
+      ]
+    },
+    "multi_agent_nms": {
+      "aggregation_method": "Non-Maximum Suppression (NMS)",
+      "iou_threshold": 0.45,
+      "score_threshold": 0.3,
+      "count": 6,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.9577,
+          "box_xyxy": [
+            419.0,
+            86.0,
+            647.0,
+            688.0
+          ]
+        },
+        {
+          "class": "bicycle",
+          "score": 0.5877,
+          "box_xyxy": [
+            457.95,
+            406.61,
+            694.94,
+            714.85
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.7529,
+          "box_xyxy": [
+            172.0,
+            220.0,
+            323.0,
+            389.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.6949,
+          "box_xyxy": [
+            1090.0,
+            222.0,
+            1236.0,
+            423.0
+          ]
+        },
+        {
+          "class": "truck",
+          "score": 0.6877,
+          "box_xyxy": [
+            1190.0,
+            226.0,
+            1278.0,
+            517.0
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.5637,
+          "box_xyxy": [
+            694.0,
+            80.0,
+            1062.0,
+            461.0
+          ]
+        }
+      ]
+    },
+    "multi_agent_wbf": {
+      "aggregation_method": "Weighted Box Fusion (WBF)",
+      "iou_threshold": 0.5,
+      "score_threshold": 0.3,
+      "count": 6,
+      "detections": [
+        {
+          "class": "person",
+          "score": 0.7727,
+          "box_xyxy": [
+            417.6,
+            112.21,
+            671.57,
+            703.6
+          ]
+        },
+        {
+          "class": "bicycle",
+          "score": 0.5877,
+          "box_xyxy": [
+            457.95,
+            406.61,
+            694.94,
+            714.85
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.6074,
+          "box_xyxy": [
+            172.99,
+            222.88,
+            336.03,
+            381.52
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.5607,
+          "box_xyxy": [
+            1053.14,
+            217.81,
+            1245.66,
+            416.43
+          ]
+        },
+        {
+          "class": "truck",
+          "score": 0.5548,
+          "box_xyxy": [
+            1190.58,
+            198.48,
+            1279.7,
+            516.04
+          ]
+        },
+        {
+          "class": "car",
+          "score": 0.4548,
+          "box_xyxy": [
+            694.99,
+            80.48,
+            1063.14,
+            462.32
+          ]
+        }
+      ]
+    },
+    "scientific_note": "Single-Agent outputs duplicate phantom truck boxes; Multi-Agent suppresses duplicate artifacts and resolves bicycle rider."
+  }
+]

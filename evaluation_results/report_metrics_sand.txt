@@ -1,0 +1,43 @@
+============================================================================
+  OBJECT DETECTION EVALUATION — DAWN VALIDATION BENCHMARK
+  Aggregation: SAND_SPECIALIST  |  Generated: 2026-10-14 18:50 UTC
+============================================================================
+  Images evaluated       : 206
+  Images with GT boxes   : 206
+
+  OVERALL PERFORMANCE METRICS (IoU threshold 0.50)
+    True Positives (TP)  : 1,741
+    False Positives (FP) : 791
+    False Negatives (FN) : 1,565
+    Precision            : 0.6876 (68.8%)
+    Recall               : 0.5266 (52.7%)
+    F1-Score             : 0.5964
+    Mean IoU (TP matches): 0.8010
+    mAP@0.5              : 0.2987
+    mAP@0.5:0.95         : 0.1689
+    Mean Latency         : 188.07 ms/image
+    Throughput (FPS)     : 5.32 FPS
+
+  PER-CLASS PERFORMANCE BREAKDOWN
+  Class           Prec  Recall      F1  AP@0.5  AP@0.75    TP    FP    FN  Support
+  ------------------------------------------------------------------------
+  person         0.755   0.476   0.584   0.452    0.227   160    52   176      336
+  bicycle        0.273   0.130   0.176   0.109    0.011     3     8    20       23
+  car            0.712   0.617   0.661   0.565    0.358  1465   592   908     2373
+  motorcycle     0.625   0.494   0.552   0.443    0.209    40    24    41       81
+  bus            0.561   0.213   0.309   0.173    0.173    23    18    85      108
+  truck          0.340   0.130   0.188   0.050    0.028    50    97   335      385
+
+  ADVERSE WEATHER CONDITION BREAKDOWN
+  Condition   Images    Prec  Recall      F1    TP    FP    FN
+  ------------------------------------------------------------
+  fog             60   0.641   0.543   0.588   451   253   379
+  rain            40   0.699   0.570   0.628   430   185   324
+  snow            41   0.727   0.410   0.524   399   150   575
+  sand            65   0.694   0.616   0.653   461   203   287
+
+  TECHNICAL METHODOLOGY
+  1. Greedy matching strictly isolated per image to prevent cross-image contamination.
+  2. Average Precision conforms to continuous PASCAL VOC / COCO benchmark standards.
+  3. Confusion matrix accounts for unmatched predictions and missed ground-truth objects.
+============================================================================

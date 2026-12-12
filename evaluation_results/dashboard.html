@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multi-Agent Object Detection Evaluation Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0a0e17;
+      --bg-card: rgba(18, 24, 38, 0.85);
+      --border-card: rgba(59, 130, 246, 0.18);
+      --accent-cyan: #38bdf8;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 1rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+    .p-6 { padding: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .hero-title h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-cyan);
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .kpi-subtext {
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      margin-top: 0.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    th {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    td:first-child, th:first-child { text-align: left; }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    .bar-container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      height: 1.4rem;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      height: 100%;
+      border-radius: 4px;
+    }
+    .bar-text {
+      position: absolute;
+      left: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+    .badge-tp { color: var(--accent-emerald); font-weight: 700; }
+    .badge-fp { color: var(--accent-rose); font-weight: 700; }
+    .badge-fn { color: #fbbf24; font-weight: 700; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .chart-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .chart-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 0.75rem;
+    }
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .diag-item {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 4px solid var(--accent-cyan);
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    .diag-title {
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+    .text-emerald-400 { color: #34d399; }
+    .text-rose-400 { color: #fb7185; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-cyan-400 { color: #22d3ee; }
+    .font-bold { font-weight: 700; }
+    .capitalize { text-transform: capitalize; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="hero-header">
+      <div class="hero-title">
+        <h1>Multi-Agent Object Detection Evaluation</h1>
+        <div class="hero-subtitle">
+          Performance verification & diagnostic report under adverse weather conditions (DAWN benchmark)
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">
+          ⚡ Hardware: NVIDIA GPU (CUDA)
+        </span>
+        <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">
+          ✔ Validated Split (206 Images)
+        </span>
+      </div>
+    </header>
+
+    
+        <div class="card p-6 border-cyan-500/30 bg-gradient-to-r from-blue-950/40 via-slate-900/40 to-cyan-950/40 mb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-cyan-300">Measured Baseline Improvements (Pre vs Post Optimization)</h2>
+            <span class="badge bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Verified On Same Split</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-4 text-center">
+            <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/60">
+              <div class="text-xs text-slate-400">mAP@0.5</div>
+              <div class="text-lg font-bold text-white">0.364 → 0.422</div>
+              <div class="text-xs"><span class="font-bold text-emerald-400">+0.058</span></div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/60">
+              <div class="text-xs text-slate-400">Precision</div>
+              <div class="text-lg font-bold text-white">0.700 → 0.730</div>
+              <div class="text-xs"><span class="font-bold text-emerald-400">+0.031</span></div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/60">
+              <div class="text-xs text-slate-400">Recall</div>
+              <div class="text-lg font-bold text-white">0.651 → 0.663</div>
+              <div class="text-xs"><span class="font-bold text-emerald-400">+0.012</span></div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/60">
+              <div class="text-xs text-slate-400">F1-Score</div>
+              <div class="text-lg font-bold text-white">0.674 → 0.695</div>
+              <div class="text-xs"><span class="font-bold text-emerald-400">+0.021</span></div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/60">
+              <div class="text-xs text-slate-400">False Positives</div>
+              <div class="text-lg font-bold text-white">924 → 810</div>
+              <div class="text-xs"><span class="font-bold text-emerald-400">-114</span></div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/60">
+              <div class="text-xs text-slate-400">False Negatives</div>
+              <div class="text-lg font-bold text-white">1,154 → 1,114</div>
+              <div class="text-xs"><span class="font-bold text-emerald-400">-40</span></div>
+            </div>
+          </div>
+        </div>
+
+    <!-- High-Impact KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Mean AP@0.5</div>
+        <div class="kpi-value text-cyan-300">0.422</div>
+        <div class="kpi-subtext">IoU threshold 0.50 standard</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mean AP@0.5:0.95</div>
+        <div class="kpi-value">0.250</div>
+        <div class="kpi-subtext">COCO-style multi-threshold</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Precision</div>
+        <div class="kpi-value text-emerald-400">73.0%</div>
+        <div class="kpi-subtext">2,192 TP / 3,002 Preds</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Recall</div>
+        <div class="kpi-value">66.3%</div>
+        <div class="kpi-subtext">2,192 TP / 3,306 Actual</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">F1-Score</div>
+        <div class="kpi-value">0.695</div>
+        <div class="kpi-subtext">Harmonic mean balance</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Throughput / Speed</div>
+        <div class="kpi-value text-cyan-300">5.3 <span style="font-size: 1rem; color: #94a3b8;">FPS</span></div>
+        <div class="kpi-subtext">188.1 ms / image</div>
+      </div>
+    </div>
+
+    <!-- Multi-Agent Specialist Models & Ensembles Comparison -->
+    <div class="card p-6 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold" style="color: #ffffff;">Multi-Agent System & Specialist Models Benchmark</h2>
+        <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">
+          4 Specialists + NMS + WBF
+        </span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Architecture / Method</th>
+            <th>mAP@0.5</th>
+            <th>mAP@0.5:0.95</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Mean IoU</th>
+            <th>TP</th>
+            <th>FP</th>
+            <th>FN</th>
+            <th>Latency</th>
+            <th>Throughput</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="font-bold text-slate-300">Fog Specialist Model</td>
+            <td>0.304</td>
+            <td>0.181</td>
+            <td>0.743</td>
+            <td>0.589</td>
+            <td>0.657</td>
+            <td>0.811</td>
+            <td class="badge-tp">1,947</td>
+            <td class="badge-fp">672</td>
+            <td class="badge-fn">1,359</td>
+            <td>188.1 ms</td>
+            <td>5.3 FPS</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-slate-300">Rain Specialist Model</td>
+            <td>0.195</td>
+            <td>0.108</td>
+            <td>0.671</td>
+            <td>0.537</td>
+            <td>0.596</td>
+            <td>0.793</td>
+            <td class="badge-tp">1,775</td>
+            <td class="badge-fp">871</td>
+            <td class="badge-fn">1,531</td>
+            <td>188.1 ms</td>
+            <td>5.3 FPS</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-slate-300">Snow Specialist Model</td>
+            <td>0.255</td>
+            <td>0.153</td>
+            <td>0.677</td>
+            <td>0.622</td>
+            <td>0.648</td>
+            <td>0.804</td>
+            <td class="badge-tp">2,055</td>
+            <td class="badge-fp">979</td>
+            <td class="badge-fn">1,251</td>
+            <td>188.1 ms</td>
+            <td>5.3 FPS</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-slate-300">Sand Specialist Model</td>
+            <td>0.299</td>
+            <td>0.169</td>
+            <td>0.688</td>
+            <td>0.527</td>
+            <td>0.596</td>
+            <td>0.801</td>
+            <td class="badge-tp">1,741</td>
+            <td class="badge-fp">791</td>
+            <td class="badge-fn">1,565</td>
+            <td>188.1 ms</td>
+            <td>5.3 FPS</td>
+          </tr>
+          <tr style="background: rgba(59, 130, 246, 0.08); border-top: 2px solid rgba(59, 130, 246, 0.3);">
+            <td class="font-bold text-white">NMS Multi-Agent Ensemble</td>
+            <td>0.428</td>
+            <td>0.244</td>
+            <td>0.705</td>
+            <td>0.670</td>
+            <td>0.687</td>
+            <td>0.805</td>
+            <td class="badge-tp">2,214</td>
+            <td class="badge-fp">928</td>
+            <td class="badge-fn">1,092</td>
+            <td>188.1 ms</td>
+            <td>5.3 FPS</td>
+          </tr>
+          <tr style="background: rgba(16, 185, 129, 0.10); border-top: 1px solid rgba(16, 185, 129, 0.3);">
+            <td class="font-bold text-cyan-300">★ WBF Multi-Agent Ensemble (Optimal)</td>
+            <td class="text-cyan-300 font-bold">0.422</td>
+            <td>0.250</td>
+            <td class="text-emerald-400 font-bold">0.730</td>
+            <td>0.663</td>
+            <td class="font-bold text-white">0.695</td>
+            <td>0.814</td>
+            <td class="badge-tp">2,192</td>
+            <td class="badge-fp">810</td>
+            <td class="badge-fn">1,114</td>
+            <td>188.1 ms</td>
+            <td>5.3 FPS</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Per-Class Performance Table -->
+    <div class="card p-6 mb-8">
+      <h2 class="text-xl font-bold mb-4" style="color: #ffffff;">Class-wise Detection Performance (WBF)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th style="width: 220px;">AP@0.5</th>
+            <th>AP@0.75</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>TP</th>
+            <th>FP</th>
+            <th>FN</th>
+            <th>Ground Truths</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="font-bold text-white">person</td>
+          <td>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 58%;"></div>
+              <span class="bar-text">0.587</span>
+            </div>
+          </td>
+          <td>0.367</td>
+          <td>0.797</td>
+          <td>0.619</td>
+          <td>0.697</td>
+          <td class="badge-tp">208</td>
+          <td class="badge-fp">53</td>
+          <td class="badge-fn">128</td>
+          <td>336</td>
+        </tr>
+        <tr>
+          <td class="font-bold text-white">bicycle</td>
+          <td>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 33%;"></div>
+              <span class="bar-text">0.338</span>
+            </div>
+          </td>
+          <td>0.166</td>
+          <td>0.500</td>
+          <td>0.348</td>
+          <td>0.410</td>
+          <td class="badge-tp">8</td>
+          <td class="badge-fp">8</td>
+          <td class="badge-fn">15</td>
+          <td>23</td>
+        </tr>
+        <tr>
+          <td class="font-bold text-white">car</td>
+          <td>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 69%;"></div>
+              <span class="bar-text">0.694</span>
+            </div>
+          </td>
+          <td>0.466</td>
+          <td>0.755</td>
+          <td>0.746</td>
+          <td>0.750</td>
+          <td class="badge-tp">1,771</td>
+          <td class="badge-fp">576</td>
+          <td class="badge-fn">602</td>
+          <td>2,373</td>
+        </tr>
+        <tr>
+          <td class="font-bold text-white">motorcycle</td>
+          <td>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 55%;"></div>
+              <span class="bar-text">0.553</span>
+            </div>
+          </td>
+          <td>0.314</td>
+          <td>0.690</td>
+          <td>0.605</td>
+          <td>0.645</td>
+          <td class="badge-tp">49</td>
+          <td class="badge-fp">22</td>
+          <td class="badge-fn">32</td>
+          <td>81</td>
+        </tr>
+        <tr>
+          <td class="font-bold text-white">bus</td>
+          <td>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 20%;"></div>
+              <span class="bar-text">0.207</span>
+            </div>
+          </td>
+          <td>0.161</td>
+          <td>0.542</td>
+          <td>0.361</td>
+          <td>0.433</td>
+          <td class="badge-tp">39</td>
+          <td class="badge-fp">33</td>
+          <td class="badge-fn">69</td>
+          <td>108</td>
+        </tr>
+        <tr>
+          <td class="font-bold text-white">truck</td>
+          <td>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 15%;"></div>
+              <span class="bar-text">0.155</span>
+            </div>
+          </td>
+          <td>0.080</td>
+          <td>0.498</td>
+          <td>0.304</td>
+          <td>0.377</td>
+          <td class="badge-tp">117</td>
+          <td class="badge-fp">118</td>
+          <td class="badge-fn">268</td>
+          <td>385</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Weather Condition Breakdown -->
+    <div class="card p-6 mb-8">
+      <h2 class="text-xl font-bold mb-4" style="color: #ffffff;">Adverse Weather Condition Reliability Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Weather Condition</th>
+            <th>Images Tested</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>True Positives</th>
+            <th>False Positives</th>
+            <th>False Negatives</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="capitalize font-bold text-cyan-400">fog</td>
+          <td>60</td>
+          <td>0.736</td>
+          <td>0.654</td>
+          <td class="text-white font-bold">0.693</td>
+          <td class="badge-tp">543</td>
+          <td class="badge-fp">195</td>
+          <td class="badge-fn">287</td>
+        </tr>
+        <tr>
+          <td class="capitalize font-bold text-cyan-400">rain</td>
+          <td>40</td>
+          <td>0.712</td>
+          <td>0.691</td>
+          <td class="text-white font-bold">0.701</td>
+          <td class="badge-tp">521</td>
+          <td class="badge-fp">211</td>
+          <td class="badge-fn">233</td>
+        </tr>
+        <tr>
+          <td class="capitalize font-bold text-cyan-400">snow</td>
+          <td>41</td>
+          <td>0.735</td>
+          <td>0.682</td>
+          <td class="text-white font-bold">0.707</td>
+          <td class="badge-tp">664</td>
+          <td class="badge-fp">240</td>
+          <td class="badge-fn">310</td>
+        </tr>
+        <tr>
+          <td class="capitalize font-bold text-cyan-400">sand</td>
+          <td>65</td>
+          <td>0.739</td>
+          <td>0.620</td>
+          <td class="text-white font-bold">0.674</td>
+          <td class="badge-tp">464</td>
+          <td class="badge-fp">164</td>
+          <td class="badge-fn">284</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Visual Charts: Confusion Matrix & PR Curves -->
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h3 class="font-bold text-white text-lg">Multi-Class Confusion Matrix</h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+          Shows true matches, inter-class confusions, and background false alarms/misses
+        </p>
+        <img src="confusion_matrix.png" alt="Confusion Matrix" />
+      </div>
+      <div class="chart-box">
+        <h3 class="font-bold text-white text-lg">Precision–Recall Curves</h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+          Evaluated per class across confidence thresholds at IoU = 0.50
+        </p>
+        <img src="precision_recall_curves.png" alt="Precision-Recall Curves" />
+      </div>
+    </div>
+
+    <!-- Diagnostic Failure Analysis & Resolution -->
+    <div class="card p-6">
+      <h2 class="text-xl font-bold mb-4" style="color: #ffffff;">Diagnostic Failure Analysis & Implemented Solutions</h2>
+      <div class="diag-grid">
+        <div class="diag-item">
+          <div class="diag-title">1. Root Cause: Class-ID Alignment Failure</div>
+          <p style="color: var(--text-muted);">
+            The legacy models were trained with a 6-class head where index 3 was assigned to "truck" rather than "car", causing all genuine cars to be labeled as trucks (and genuine trucks/buses to be omitted). Deploying the retrained 9-class specialist weights re-aligned class indices 1: person, 2: bicycle, 3: car, 4: motorcycle, 6: bus, 8: truck directly to DAWN dataset annotations.
+          </p>
+        </div>
+        <div class="diag-item">
+          <div class="diag-title">2. Root Cause: Multi-Model False Positive Amplification</div>
+          <p style="color: var(--text-muted);">
+            Running 4 models in parallel causes noise from individual non-specialist models to accumulate, creating spurious detections on road markings and reflections. We introduced geometric aspect ratio bounds (0.15–5.50) to filter road stripes, plus consensus gating requiring agreement or specialist confirmation for borderline scores.
+          </p>
+        </div>
+        <div class="diag-item">
+          <div class="diag-title">3. Root Cause: False Negatives from Weight Dilution</div>
+          <p style="color: var(--text-muted);">
+            WBF with 'avg' confidence type penalized specialist detections by dividing their score across all 4 models, dropping genuine vehicles below the score threshold. Switching to 'max' confidence type preserves the specialist model's high confidence while raising non-specialist baseline weights to 0.85 ensures real objects are never artificially suppressed.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

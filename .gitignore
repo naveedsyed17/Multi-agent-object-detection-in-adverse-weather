@@ -1,0 +1,30 @@
+# Training runs & datasets
+runs/
+datasets/
+
+# Cache & Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.pkl
+
+# Environments
+.env
+.env.*
+!.env.example
+
+# Unused / backup model weights (keep only active inference models)
+yolo26n.pt
+models/*
+!models/fog_model.pt
+!models/rain_streaks.pt
+!models/snow_model.pt
+!models/sand_model.pt
+!models/weather_classifier_trained.pt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
